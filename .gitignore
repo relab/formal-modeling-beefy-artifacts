@@ -1,0 +1,10 @@
+# Editor and tool output
+.vscode/
+*.tlacache
+*.out
+*_apalache-out
+_apalache-out/
+states/
+
+# Binary built from RealTime/ladder (go build)
+RealTime/ladder/ladder
