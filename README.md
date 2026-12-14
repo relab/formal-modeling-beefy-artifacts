@@ -5,9 +5,9 @@ TLAPS proofs of the article *Formal Modeling and Verification of BEEFY, a
 Protocol for Supporting Light Clients*. The article extends our FORTE 2026
 paper, whose artifact is on the branch `main`.
 
-Throughout the article, the TLA+ logo next to a lemma, theorem, invariant, or
-checked execution links to the line of the module in this branch that proves,
-defines, or checks it.
+Throughout the article, the TLA+ logo next to a lemma, theorem, property,
+invariant, or checked execution links to the line of the module in this branch
+that proves, defines, or checks it.
 
 ## Structure
 
@@ -53,8 +53,12 @@ Three real-time models of BEEFY's round selection without mandatory blocks
 
 ## Running the checks
 
-We used TLC 2.19, Apalache 0.52, and the TLA+ Proof System (TLAPS) built
-from the `main` branch of [tlaplus/tlapm](https://github.com/tlaplus/tlapm).
+The proofs were checked with the TLA+ Proof System (TLAPS) built from commit
+[`290e5f0`](https://github.com/tlaplus/tlapm/commit/290e5f01c849f285b2ef9d6e119545dec750b76f)
+(2026-12-05) of [tlaplus/tlapm](https://github.com/tlaplus/tlapm). The
+TLAPS releases are older and do not support the option `--strict`; a later
+commit of `main` may prove the obligations too, but we have not checked.
+The model-checking runs of the article used TLC 2.19 and Apalache 0.52.1.
 The modules use the TLAPS standard library (`TLAPS`, `FiniteSetTheorems`,
 `NaturalsInduction`), which TLC also needs on its library path.
 
@@ -64,9 +68,9 @@ The modules use the TLAPS standard library (`TLAPS`, `FiniteSetTheorems`,
 - **Apalache**: the header comment of each `Apa_*.tla` harness gives the
   `apalache-mc check` command for each run.
 - **TLAPS**: check a proof module with `tlapm`, for example
-  `tlapm --threads 16 Beefy_proofs.tla`. Some obligations are close to their
-  timeout; if one fails on a slower machine, rerun with a longer timeout
-  (`--stretch`).
+  `tlapm --strict --nofp --threads 16 Beefy_proofs.tla`. Some obligations are
+  close to their timeout; if one fails on a slower machine, rerun with a longer
+  timeout (`--stretch 2`).
 
 The Go program in `RealTime/ladder` builds with `go build` and runs its tests
 with `go test`.
